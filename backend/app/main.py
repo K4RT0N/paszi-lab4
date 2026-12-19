@@ -1,6 +1,8 @@
 import json
 import logging
+import os
 import re
+import secrets
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
@@ -9,12 +11,22 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, field_validator
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
+from starlette.middleware.sessions import SessionMiddleware
 
+from . import access, auth
 from .auth import hasher
 from .db import User, get_db
 
 app = FastAPI(title="ПАСЗИ — лабораторная № 4")
 logger = logging.getLogger("uvicorn.error")
+
+secret_key = os.getenv("SECRET_KEY")
+if not secret_key or secret_key == "replace-for-future-auth":
+    secret_key = secrets.token_urlsafe(32)
+
+app.add_middleware(SessionMiddleware, secret_key=secret_key, same_site="strict")
+app.include_router(auth.router)
+app.include_router(access.router)
 
 
 class Registration(BaseModel):
