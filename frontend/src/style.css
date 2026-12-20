@@ -25,3 +25,18 @@ button {
 [role="alert"] {
   color: #a00000;
 }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+textarea {
+  font: inherit;
+}
+
+.resource-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

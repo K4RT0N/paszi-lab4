@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
+import Resources from "./Resources";
 import "./style.css";
 
 function RegistrationForm() {
@@ -38,6 +39,7 @@ function RegistrationForm() {
   return (
     <main>
       <h1>Регистрация</h1>
+      <p><a href="/resources">Войти и открыть ресурсы</a></p>
       <form onSubmit={register}>
         <label htmlFor="login">Логин</label>
         <input id="login" name="login" autoComplete="username" required
@@ -58,4 +60,6 @@ function RegistrationForm() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(<RegistrationForm />);
+createRoot(document.getElementById("root")!).render(
+  location.pathname === "/resources" ? <Resources /> : <RegistrationForm />,
+);
